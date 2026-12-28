@@ -1,0 +1,210 @@
+# ==============================================================================
+#  BrandHUD Configuration (Paper 26.3+ — Zero Resource Pack)
+#  Supports BOTH legacy color codes (&a, &#RRGGBB) AND MiniMessage tags
+#  (<gradient:...>, <rainbow>, <click:...>, etc.), plus full Arabic & Unicode.
+#
+#  Built-in placeholders (work without PlaceholderAPI):
+#    {brand}, {brand_static}, {brand_sub}, {divider}, {ip},
+#    {player}, {nick}, {real_name}, {displayname}, {online}, {max_online},
+#    {ping}, {ping_colored}, {tps}, {tps_colored},
+#    {world}, {x}, {y}, {z}, {ram_used}, {ram_max}, {date}, {time},
+#    {prefix}, {suffix}, {rank_tag}, {group}, {weight}
+#
+#  If PlaceholderAPI is installed, any %placeholder% is also resolved.
+# ==============================================================================
+
+# Master plugin toggle (set to false via /hud off to stop all tasks and clear HUDs)
+enabled: true
+
+# How often (in ticks) lines/placeholders/ping refresh.
+# 20 ticks = 1 second. Minimum enforced value is 5 ticks.
+update-interval-ticks: 20
+
+# Worlds where BrandHUD will hide the sidebar scoreboard and skip Tab updates.
+disabled-worlds: []
+
+# Stylized Unicode Small Caps & Gradient Brand Engine (zero resource pack required)
+brand:
+  name: "SAFE ZONE"
+  subtitle: "SURVIVAL SMP"
+  ip: "safezone.one-mc.com"
+  decor-left: "✦ "
+  decor-right: " ✦"
+  small-caps: true
+  bold: true
+
+  # Presets: SAFEZONE, EMERALD, AQUA, GOLD, CRIMSON, SUNSET, ROYAL, CUSTOM
+  preset: "SAFEZONE"
+
+  # Used when preset is set to CUSTOM (minimum 2 valid #RRGGBB hex colors)
+  custom-colors:
+    - "#FFFFFF"
+    - "#A8FF78"
+    - "#00E640"
+
+  animation:
+    enabled: true
+    # How often (in ticks, 4..20) the animated {brand} shimmer advances
+    interval-ticks: 6
+    step: 0.12
+
+  divider: "<dark_gray>⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯"
+
+# Latency & TPS color thresholds for {ping_colored} and {tps_colored}
+ping-colors:
+  good-max: 70
+  medium-max: 150
+  good-color: "#55FF55"
+  medium-color: "#FFAA00"
+  bad-color: "#FF5555"
+
+# Tab List configuration
+tab:
+  enabled: true
+
+  # Format player names in the Tab list with live color-coded ping
+  format-player-names: true
+  player-name-format: "{prefix}&f{player}{suffix} &8• {ping_colored}"
+
+  # Sort Tab list entries by LuckPerms primary group weight (highest first)
+  sort-by-weight: true
+
+  header:
+    - ""
+    - "{brand}"
+    - "<#A8FF78>{brand_sub}"
+    - "{divider}"
+    - ""
+
+  footer:
+    - ""
+    - "{divider}"
+    - "&#94A3B8ᴏɴʟɪɴᴇ <#55FF55>{online}</#55FF55><dark_gray>/</dark_gray><gray>{max_online}</gray>  <dark_gray>•</dark_gray>  &#94A3B8ᴘɪɴɢ {ping_colored}  <dark_gray>•</dark_gray>  &#94A3B8ᴛᴘꜱ {tps_colored}"
+    - "<#7CFC98>{ip}</#7CFC98>"
+    - ""
+
+# Modern Paper Sidebar Scoreboard (supports unlimited line length & RGB/MiniMessage)
+scoreboard:
+  enabled: true
+
+  # Completely hides the vanilla red numbers on the right side of the sidebar
+  hide-numbers: true
+
+  # Title frames cycle cleanly (use {brand} for smooth shimmer)
+  title-frames:
+    - "{brand}"
+
+  # Up to 15 lines rendered from top to bottom
+  lines:
+    - "<dark_gray>⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯</dark_gray>"
+    - " <dark_gray>▪</dark_gray> &#94A3B8ᴘʟᴀʏᴇʀ: <white>{player}</white>"
+    - " <dark_gray>▪</dark_gray> &#94A3B8ʀᴀɴᴋ: {prefix}<gray>{group}</gray>"
+    - " <dark_gray>▪</dark_gray> &#94A3B8ᴘɪɴɢ: {ping_colored}"
+    - ""
+    - " <dark_gray>▪</dark_gray> &#94A3B8ᴏɴʟɪɴᴇ: <#55FF55>{online}</#55FF55><gray>/{max_online}</gray>"
+    - " <dark_gray>▪</dark_gray> &#94A3B8ᴛᴘꜱ: {tps_colored}"
+    - " <dark_gray>▪</dark_gray> &#94A3B8ᴡᴏʀʟᴅ: <yellow>{world}</yellow>"
+    - " <dark_gray>▪</dark_gray> &#94A3B8ᴘᴏꜱ: <white>{x}</white><gray>,</gray> <white>{y}</white><gray>,</gray> <white>{z}</white>"
+    - "<dark_gray>⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯</dark_gray>"
+    - " <#7CFC98>{ip}</#7CFC98>"
+
+# Nickname System (Works with built-in /nick AND external plugins like EssentialsX)
+nickname:
+  enabled: true
+  # Automatically show active nickname everywhere {player} is used (Tab, Chat, Scoreboard, Nametag)
+  replace-player-placeholder: true
+  # Automatically pick up external nicknames (e.g. Essentials /nick) via Player#displayName()
+  use-external-displayname: true
+  # Optional PlaceholderAPI override (leave empty "" to use built-in + displayName)
+  external-placeholder: ""
+  min-length: 3
+  max-length: 20
+  allow-spaces: true
+  regex: "^[\\p{L}\\p{N}_ ]+$"
+
+# Above-head Rank + Name Nametags (synchronized across all per-player scoreboards + main scoreboard)
+nametag:
+  enabled: true
+  # "DISPLAY" = Paper TextDisplay passenger (renders Rank + Nickname above head)
+  # "TEAM"    = Classic Scoreboard Team (Rank + Real Account Name only)
+  mode: "DISPLAY"
+  prefix-format: "{rank_tag} "
+  suffix-format: "{suffix}"
+  # Used automatically when a player has a LuckPerms group but no explicit prefix meta
+  fallback-rank-format: "<color:#00E640>[{group}]</color>"
+  # Minecraft NamedTextColor for the username itself (WHITE, GREEN, AQUA, GRAY, etc.)
+  name-color: "WHITE"
+  # Hide fallback tag when player's primary group is 'default' and prefix is empty
+  hide-default-fallback: false
+  display:
+    # Supports \n for 2-line layout (e.g. "{rank_tag}\n<white>{nick}</white>")
+    format: "{rank_tag} <white>{nick}</white>{suffix}"
+    y-offset: 0.25
+    shadow: true
+    view-range: 0.5
+    background-alpha: 64
+
+# Modern Async Chat formatting with Click-to-Message using real username
+chat:
+  enabled: true
+  format: "{rank_tag}<white>{nick}</white><dark_gray> » </dark_gray><gray>{message}</gray>"
+  click-to-message: true
+  player-hover:
+    enabled: true
+    lines:
+      - "<gradient:#FFFFFF:#A8FF78:#00E640><bold>{nick}</bold></gradient>"
+      - "<gray>Real Name:</gray> <white>{real_name}</white>"
+      - "<gray>Rank:</gray> {rank_tag}"
+      - "<aqua>Click to message {real_name}</aqua>"
+
+# Plugin feedback messages (supports & codes, &#RRGGBB hex, and MiniMessage)
+messages:
+  prefix: "<gradient:#FFFFFF:#A8FF78:#00E640><bold>BrandHUD</bold></gradient> <dark_gray>»</dark_gray> "
+  no-permission: "<red>You do not have permission to use this command.</red>"
+  player-only: "<red>Only players can run this subcommand.</red>"
+  hud-enabled: "<green>Sidebar scoreboard is now <bold>ON</bold>.</green>"
+  hud-disabled: "<yellow>Sidebar scoreboard is now <bold>OFF</bold>.</yellow>"
+  plugin-enabled: "<green>BrandHUD is now <bold>ON</bold>.</green>"
+  plugin-disabled: "<yellow>BrandHUD is now <bold>OFF</bold>. All HUD visuals cleared.</yellow>"
+  already-enabled: "<gray>BrandHUD is already <green>ON</green>.</gray>"
+  already-disabled: "<gray>BrandHUD is already <yellow>OFF</yellow>.</gray>"
+  module-enabled: "<green>Module <white>{module}</white> is now <bold>ON</bold>.</green>"
+  module-disabled: "<yellow>Module <white>{module}</white> is now <bold>OFF</bold>.</yellow>"
+  module-usage: "<gray>Usage: <white>/hud {cmd} [all|tab|scoreboard|nametag]</white></gray>"
+  player-not-found: "<red>Player <white>{player}</white> is not online.</red>"
+  toggle-other-enabled: "<green>Enabled sidebar scoreboard for <white>{player}</white>.</green>"
+  toggle-other-disabled: "<yellow>Disabled sidebar scoreboard for <white>{player}</white>.</yellow>"
+  scoreboard-disabled-config: "<red>The sidebar scoreboard is currently disabled in config.yml.</red>"
+  world-disabled: "<yellow>BrandHUD is disabled in your current world.</yellow>"
+  reloaded: "<green>Configuration reloaded and HUD refreshed for <white>{count}</white> player(s).</green>"
+  setname-usage: "<gray>Usage: <white>/hud setname <name...></white></gray>"
+  setname-success: "<green>Brand name updated to <white>{name}</white> and saved asynchronously.</green>"
+  setip-usage: "<gray>Usage: <white>/hud setip <ip></white></gray>"
+  setip-success: "<green>Server IP updated to <aqua>{ip}</aqua> and saved asynchronously.</green>"
+  nick-usage: "<gray>Usage: <white>/nick <name|reset></white></gray>"
+  nick-disabled: "<red>The nickname system is currently disabled in config.yml.</red>"
+  nick-set: "<green>Your nickname is now <white>{nick}</white><green>.</green>"
+  nick-set-other: "<green>Set <white>{player}</white>'s nickname to <white>{nick}</white><green>.</green>"
+  nick-reset: "<yellow>Your nickname has been reset to <white>{real_name}</white>.</yellow>"
+  nick-reset-other: "<yellow>Reset <white>{player}</white>'s nickname.</yellow>"
+  nick-invalid-length: "<red>Nickname must be between <white>{min}</white> and <white>{max}</white> characters.</red>"
+  nick-invalid-chars: "<red>That nickname contains disallowed characters.</red>"
+  nick-impersonation: "<red>You cannot impersonate another online player's username.</red>"
+  realname-usage: "<gray>Usage: <white>/realname <nick></white></gray>"
+  realname-result: "<gray>Nickname</gray> <white>{nick}</white> <gray>belongs to real player</gray> <aqua>{real_name}</aqua><gray>.</gray>"
+  realname-not-found: "<red>No player found matching nickname <white>{query}</white>.</red>"
+  style-usage: "<gray>Usage: <white>/hud style <preset></white> <gray>(Available: <aqua>{presets}</aqua>)</gray>"
+  style-invalid: "<red>Unknown preset <white>{preset}</white>.</red> <gray>Available: <aqua>{presets}</aqua></gray>"
+  style-success: "<green>Brand preset switched to <aqua>{preset}</aqua> and saved asynchronously.</green>"
+  preview-header: "<gray>Preset:</gray> <aqua>{preset}</aqua> <dark_gray>|</dark_gray> <gray>Small Caps:</gray> <white>{small_caps}</white>"
+  preview-animated: "<gray>Animated ({brand}):</gray> {brand}"
+  preview-static: "<gray>Static ({brand_static}):</gray> {brand_static}"
+  preview-subtitle: "<gray>Subtitle ({brand_sub}):</gray> {brand_sub}"
+  info-lines:
+    - "<gradient:#FFFFFF:#A8FF78:#00E640><bold>BrandHUD Diagnostics</bold></gradient>"
+    - "<gray>Master:</gray> {master_status} <dark_gray>|</dark_gray> <gray>Tab:</gray> {tab_status} <dark_gray>|</dark_gray> <gray>Scoreboard:</gray> {scoreboard_status} <dark_gray>|</dark_gray> <gray>Nametag:</gray> {nametag_status} <gray>({nametag_mode})</gray> <dark_gray>|</dark_gray> <gray>Task:</gray> {task_status}"
+    - "<gray>Brand:</gray> {brand_static} <dark_gray>|</dark_gray> <gray>Preset:</gray> <aqua>{preset}</aqua>"
+    - "<gray>IP:</gray> <white>{ip}</white> <dark_gray>|</dark_gray> <gray>Animation:</gray> {anim_status} <dark_gray>|</dark_gray> <gray>Line interval:</gray> <white>{interval}t</white>"
+    - "<gray>Tracked players:</gray> <white>{tracked}</white> <dark_gray>|</dark_gray> <gray>Nicks:</gray> <white>{nick_count}</white> <dark_gray>|</dark_gray> <gray>PAPI:</gray> {papi_status} <dark_gray>|</dark_gray> <gray>LuckPerms:</gray> {lp_status}"
+  unknown-subcommand: "<red>Unknown subcommand.</red> <gray>Usage: <white>/hud <on|off|toggle|nick|preview|setname|setip|style|reload|info></white></gray>"
+  usage: "<gray>Usage: <white>/hud <on|off|toggle|nick|preview|setname|setip|style|reload|info></white></gray>"

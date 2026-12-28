@@ -1,0 +1,50 @@
+name: BrandHUD
+version: '${version}'
+main: com.brandhud.BrandHUD
+api-version: '26.3'
+description: Ultra-lightweight stylized typography Tab List, Scoreboard, Nametag, Chat, and Nickname plugin for Paper 26.3+
+author: BrandHUD
+website: https://github.com/BrandHUD/BrandHUD
+softdepend:
+  - PlaceholderAPI
+  - LuckPerms
+
+commands:
+  hud:
+    description: Manage BrandHUD scoreboard, tab list, nametags, and live server branding
+    usage: /<command> <on|off|toggle|nick|preview|setname|setip|style|reload|info>
+    aliases:
+      - brandhud
+      - sb
+      - scoreboard
+  nick:
+    description: Set or reset a player nickname across Tab, Scoreboard, Chat, and above-head nametags
+    usage: /<command> <name|reset> [or /<command> <player> <name|reset>]
+    aliases:
+      - nickname
+  realname:
+    description: Look up the real username behind an active nickname
+    usage: /<command> <nick>
+
+permissions:
+  brandhud.toggle:
+    description: Allows toggling the BrandHUD sidebar scoreboard
+    default: true
+  brandhud.admin:
+    description: Allows live brand editing, preset switching, reloading, previewing, and diagnostics
+    default: op
+  brandhud.nick:
+    description: Allows setting or resetting your own nickname
+    default: op
+  brandhud.nick.others:
+    description: Allows setting or resetting another player's nickname
+    default: op
+  brandhud.nick.color:
+    description: Allows using color and formatting codes inside nicknames
+    default: op
+  brandhud.nick.bypass:
+    description: Allows bypassing nickname anti-impersonation checks
+    default: op
+  brandhud.realname:
+    description: Allows checking the real account username of a nicknamed player
+    default: true
