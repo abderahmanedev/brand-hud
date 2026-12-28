@@ -1,50 +1,87 @@
-# BrandHUD
+<div align="center">
+  <h1>BrandHUD</h1>
+  <p>Ultra-lightweight stylized typography Tab List, Scoreboard, Nametag, Chat, and Nickname plugin for Paper 26.3+.</p>
+  <p>
+    <img src="https://img.shields.io/badge/Paper-26.3%2B-00AEEF?style=for-the-badge" alt="Paper 26.3+" />
+    <img src="https://img.shields.io/badge/Language-Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
+    <img src="https://img.shields.io/badge/Visibility-Private-critical?style=for-the-badge" alt="Private" />
+  </p>
+</div>
 
-Ultra-lightweight **zero-resource-pack** stylized typography **Tab List**, **Sidebar Scoreboard**, **Above-Head Nametags**, **Async Chat**, and **Nickname** plugin for **Paper 26.3+** (Java 25).
+---
+
+## Overview
+
+**BrandHUD** is a lightweight PaperMC plugin designed for stylized typography across the **Tab List**, **Scoreboard**, **Nametags**, and **Chat**, combined with a live server branding tool and a nickname system with anti-impersonation checks.
 
 ## Features
-- **Full Nickname System (`/nick` & External Support):** Set built-in nicknames saved asynchronously to `nicknames.yml` OR automatically adopt external nicknames via `Player#displayName()` / PlaceholderAPI. Supports `{nick}`, `{real_name}`, and nickname-aware `{player}` everywhere.
-- **Above-Head Rank + Nickname Nametags (`DISPLAY` & `TEAM` Modes):**
-  - `DISPLAY` mode uses non-persistent self-hidden Paper `TextDisplay` passengers (`brandhud_nametag`) paired with weight-sorted `bh_*` teams (`NAME_TAG_VISIBILITY: NEVER`) to render custom ranks + nicknames above heads with sneak dimming, multi-line layout support (`\n`), and automatic orphan cleanup.
-  - `TEAM` mode uses classic weight-sorted `bh_<weight>_<uuid8>` Adventure `Team`s synced across every per-player `Scoreboard` and the main scoreboard.
-- **Modern Async Chat:** Paper `AsyncChatEvent` formatting with `{rank_tag}`, `{nick}`, hover identity cards (`{real_name}`), and click-to-message `/msg <real_name> ` safety.
-- **8 Built-In Color Themes:** `SAFEZONE`, `EMERALD`, `AQUA`, `GOLD`, `CRIMSON`, `SUNSET`, `ROYAL`, plus `CUSTOM` hex color lists.
-- **Live Color-Coded Tab & Sidebar Ping:** Displays live `{ping_colored}` next to every player in the Tab list (and footer/sidebar) with configurable thresholds (`70ms` / `150ms`), trimming empty prefix whitespace cleanly when LuckPerms is absent.
-- **Live In-Game Branding Commands:** Change the server name (`/hud setname <name...>`), server IP (`/hud setip <ip>`), or color theme (`/hud style <preset>`) instantaneously with async `config.yml` saving.
-- **Smart Multi-Rate Delta Engine:**
-  - Runs a single repeating task on the Main Thread: advances gradient shimmer on `brand.animation.interval-ticks` (default `6` ticks) for animated elements while refreshing heavier placeholder/scoreboard lines on `update-interval-ticks` (default `20` ticks).
-  - Uses Paper's modern `Score#customName(Component)` and `NumberFormat.blank()` (no legacy 16-character `Team` hacks, unlimited line length, full RGB/MiniMessage).
-  - Skips unchanged Adventure parsing and packet writes via per-player `UUID` delta caching.
-- **Unified Text Formatting:** Simultaneous legacy `&` / `&#RRGGBB` / `&x` codes and full `MiniMessage` tags, with full Arabic and Unicode support.
-- **Zero Hard Dependencies:** Built-in placeholders (`{brand}`, `{brand_static}`, `{brand_sub}`, `{divider}`, `{ip}`, `{player}`, `{nick}`, `{real_name}`, `{online}`, `{max_online}`, `{ping}`, `{ping_colored}`, `{tps}`, `{tps_colored}`, `{world}`, `{x}`, `{y}`, `{z}`, `{ram_used}`, `{ram_max}`, `{date}`, `{time}`) plus optional **PlaceholderAPI** and **LuckPerms** soft-depends.
 
-## Commands & Permissions
+- **Unified Server Visuals:** Manages Tab List, sidebar Scoreboard, above-head Nametags, and Chat styling from one plugin.
+- **Live Server Branding:** Update server name, IP, and visual style presets live in-game via `/hud`.
+- **Nickname System:** Set or reset nicknames across Tab, Scoreboard, Chat, and Nametags with optional color codes, anti-impersonation checks, and `/realname` lookups.
+- **Player Scoreboard Toggle:** Players can toggle the sidebar scoreboard individually (`brandhud.toggle`).
+- **Soft Integrations:** Optional support for **PlaceholderAPI** and **LuckPerms**.
 
-| Command | Description | Permission | Default |
-| --- | --- | --- | --- |
-| `/nick <name\|reset>` | Set or reset your nickname (`brandhud.nick.color` for colors) | `brandhud.nick` | `op` |
-| `/nick <player> <name\|reset>` | Set or reset another player's nickname | `brandhud.nick.others` | `op` |
-| `/realname <nick>` | Look up the real username behind a nickname | `brandhud.realname` | `true` |
-| `/hud on [all\|tab\|scoreboard\|nametag]` | Enable BrandHUD globally or a module immediately | `brandhud.admin` | `op` |
-| `/hud off [all\|tab\|scoreboard\|nametag]` | Disable BrandHUD globally or a module (0% CPU when off) | `brandhud.admin` | `op` |
-| `/hud toggle [player]` | Toggle own sidebar (`brandhud.toggle`) or target (`brandhud.admin`) | `brandhud.toggle` / `brandhud.admin` | `true` / `op` |
-| `/hud nick ...` | Subcommand alias for `/nick` | `brandhud.nick` / `.others` | `op` |
-| `/hud preview` | Preview `{brand}`, `{brand_static}`, and `{brand_sub}` in chat | `brandhud.admin` | `op` |
-| `/hud setname <name...>` | Live-update the brand name and save asynchronously | `brandhud.admin` | `op` |
-| `/hud setip <ip>` | Live-update the server IP and save asynchronously | `brandhud.admin` | `op` |
-| `/hud style <preset>` | Live-switch the brand preset and save asynchronously | `brandhud.admin` | `op` |
-| `/hud reload` | Reload `config.yml` & `nicknames.yml` and refresh all players | `brandhud.admin` | `op` |
-| `/hud info` | View active brand, preset, nametag mode, nick count, and hooks | `brandhud.admin` | `op` |
+## Requirements & Soft Dependencies
 
-Aliases: `/hud` -> `/brandhud`, `/sb`, `/scoreboard` | `/nick` -> `/nickname`
+| Component | Status | Notes |
+| :--- | :--- | :--- |
+| **Paper** | Required | API version `26.3+` |
+| **Java** | Required | Verify target JDK version in `build.gradle` or `pom.xml` |
+| **PlaceholderAPI** | Optional | Soft dependency for placeholders |
+| **LuckPerms** | Optional | Soft dependency for ranks/prefixes integration |
 
-## Quick Start
-1. Drop `BrandHUD-1.0.0.jar` into your Paper `26.3+` server's `plugins/` folder (requires **Java 25**).
-2. Start the server once to generate `plugins/BrandHUD/config.yml`.
-3. Customize live in-game with `/hud setname MY REALM` and `/hud style emerald`, or edit `config.yml` and run `/hud reload`.
+## Commands
+
+| Command | Aliases | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `/hud` | `brandhud`, `sb`, `scoreboard` | `/hud <on\|off\|toggle\|nick\|preview\|setname\|setip\|style\|reload\|info>` | Manage scoreboard, tab list, nametags, and live server branding |
+| `/nick` | `nickname` | `/nick <name\|reset>` or `/nick <player> <name\|reset>` | Set or reset a player nickname across Tab, Scoreboard, Chat, and nametags |
+| `/realname` | — | `/realname <nick>` | Look up the real username behind an active nickname |
+
+### `/hud` Subcommands
+
+| Subcommand | Purpose |
+| :--- | :--- |
+| `on` / `off` / `toggle` | Turn the sidebar scoreboard on, off, or toggle it |
+| `nick` | Nickname management shortcut under `/hud` |
+| `preview` | Preview branding/HUD styling |
+| `setname` | Update the displayed server name live |
+| `setip` | Update the displayed server IP live |
+| `style` | Switch visual style presets |
+| `reload` | Reload plugin configuration |
+| `info` | Display plugin diagnostics/information |
+
+## Permissions
+
+| Permission | Description | Default |
+| :--- | :--- | :--- |
+| `brandhud.toggle` | Allows toggling the BrandHUD sidebar scoreboard | `true` |
+| `brandhud.realname` | Allows checking the real account username of a nicknamed player | `true` |
+| `brandhud.admin` | Allows live brand editing, preset switching, reloading, previewing, and diagnostics | `op` |
+| `brandhud.nick` | Allows setting or resetting your own nickname | `op` |
+| `brandhud.nick.others` | Allows setting or resetting another player's nickname | `op` |
+| `brandhud.nick.color` | Allows using color and formatting codes inside nicknames | `op` |
+| `brandhud.nick.bypass` | Allows bypassing nickname anti-impersonation checks | `op` |
+
+## Privacy Note
+
+- Keep this repository **Private** while its default configuration or assets remain tied to a specific server identity.
+- Avoid committing live webhooks, private server credentials, or sensitive links.
 
 ## Building from Source
-```bash
-./gradlew build
-```
-The compiled plugin JAR is produced at `build/libs/BrandHUD-1.0.0.jar`.
+
+- **Gradle:** `.\gradlew.bat clean build` (output in `build/libs/`)
+- **Maven:** `mvn clean package` (output in `target/`)
+
+## Maintenance
+
+- Archive tested `.jar` builds under **Releases** (e.g., `v1.0.0`) so you can roll back cleanly after updates.
+
+## Author
+
+**Abderrahmane** ([@abderahmanedev](https://github.com/abderahmanedev))  
+Automation & Industrial Computing Engineering Student - University of Mohamed Khider Biskra, Algeria
+
+- **Instagram:** [@eng_abderrahmane](https://www.instagram.com/eng_abderrahmane)
+- **Email:** eng.abderahmane.dev@gmail.com
